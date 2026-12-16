@@ -1,5 +1,5 @@
 import { pvDebug, pvWarn, pvError } from "../core/utils.js";
-import { setupGlobalDnD, setupNpcDragDrop } from "../dragdrop/dragDrop.js";
+import { setupNpcDragDrop } from "../dragdrop/dragDrop.js";
 
 function setActivePartySummaryApp(app) {
   globalThis.__partyview = globalThis.__partyview ?? {};
@@ -25,7 +25,6 @@ export function registerUiHooks(PartySummaryApp) {
         if (npcTab) {
           pvDebug("render hook: enabling DnD on npcTab");
           setupNpcDragDrop(app, npcTab);
-          setupGlobalDnD(app);
         } else {
           pvWarn("render hook: npcTab not found");
         }
