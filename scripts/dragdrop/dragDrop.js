@@ -41,39 +41,6 @@ export function setupNpcDragDrop(app, npcTab) {
   });
 }
 
-export function setupGlobalDnD(app) {
-  if (app._globalDnDActive) return;
-  app._globalDnDActive = true;
-  pvDebug("Setting up global DnD fallback");
-
-  const onDocDragOver = (ev) => {
-    const el = document.elementFromPoint(ev.clientX, ev.clientY);
-    const inside = !!el?.closest?.(".npc-drop-zone");
-    if (!inside) return;
-    pvDebug("Global DnD: dragover inside npc-drop-zone");
-    ev.preventDefault();
-  };
-
-  const onDocDrop = (ev) => {
-    const el = document.elementFromPoint(ev.clientX, ev.clientY);
-    const zone = el?.closest?.(".npc-drop-zone");
-    if (!zone) return;
-    pvDebug("Global DnD: drop inside npc-drop-zone");
-    ev.preventDefault();
-    handleDrop(ev, app);
-  };
-
-  document.addEventListener("dragover", onDocDragOver, true);
-  document.addEventListener("drop", onDocDrop, true);
-
-  app.once?.("close", () => {
-    document.removeEventListener("dragover", onDocDragOver, true);
-    document.removeEventListener("drop", onDocDrop, true);
-    app._globalDnDActive = false;
-    pvDebug("Global DnD fallback removed");
-  });
-}
-
 export function setupPartyCardDrag(partySummary) {
   partySummary.addEventListener("dragstart", (ev) => {
     const li = ev.target?.closest?.(".party-card[draggable][data-actor-id]");
