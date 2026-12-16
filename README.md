@@ -2,7 +2,7 @@
 
 A clean, intuitive party overview module for D&D 5e in Foundry VTT that keeps your players' and NPCs' vital information always within reach.
 
-![Foundry Version](https://img.shields.io/badge/Foundry-v13-informational)
+![Foundry Version](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-informational)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## What is Party View?
@@ -65,6 +65,12 @@ Party View is built specifically for D&D 5e and displays:
 - Coin and currency totals
 - Legendary Actions and Resistances
 - Regeneration abilities
+
+## Release
+
+1. Change `version` in `module.json` and merge to `main`.
+2. Push the matching tag (`v1.1.0` for version `1.1.0`). GitHub Actions builds the zip and creates the release.
+3. With the repository secret `FOUNDRY_RELEASE_TOKEN` (the Package Release Token from the package's page on foundryvtt.com), the same workflow adds the version to the Foundry website.
 
 ## License
 

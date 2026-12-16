@@ -17,7 +17,9 @@ Hooks.once("init", async () => {
 });
 
 Hooks.once("setup", async () => {
-  await loadTemplates(["modules/partyview/templates/partials/actor-card.hbs"]);
+  await foundry.applications.handlebars.loadTemplates([
+    "modules/partyview/templates/partials/actor-card.hbs",
+  ]);
 });
 
 class PartySummaryApp extends foundry.applications.api.HandlebarsApplicationMixin(
