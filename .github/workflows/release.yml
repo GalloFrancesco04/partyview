@@ -15,6 +15,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check that the tag matches module.json
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version module.json)"
+
       - name: Build release zip
         run: |
           zip -r partyview.zip \
@@ -24,4 +27,30 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: partyview.zip
+          files: |
+            partyview.zip
+            module.json
+
+      # https://foundryvtt.com/article/package-release-api/
+      - name: Add the version to the Foundry website
+        env:
+          FOUNDRY_RELEASE_TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
+        run: |
+          if [ -z "$FOUNDRY_RELEASE_TOKEN" ]; then
+            echo "::warning::FOUNDRY_RELEASE_TOKEN is not set: add the version on foundryvtt.com by hand"
+            exit 0
+          fi
+          release="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          jq --arg release "$release" --arg tag "$GITHUB_REF_NAME" '{
+            id,
+            release: {
+              version,
+              manifest: "\($release)/download/\($tag)/module.json",
+              notes: "\($release)/tag/\($tag)",
+              compatibility
+            }
+          }' module.json |
+            curl --silent --show-error --fail-with-body \
+              -H "Content-Type: application/json" \
+              -H "Authorization: $FOUNDRY_RELEASE_TOKEN" \
+              --data @- https://foundryvtt.com/_api/packages/release_version/
