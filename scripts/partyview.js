@@ -56,7 +56,7 @@ class PartySummaryApp extends foundry.applications.api.HandlebarsApplicationMixi
     pvDebug("activateListeners: wiring tab buttons and card click");
     setupPartyTabs(partySummary, this);
 
-    const npcTab = partySummary.querySelector('[data-tab="npcs"]');
+    const npcTab = partySummary.querySelector(".npc-drop-zone");
     if (npcTab) {
       pvDebug("activateListeners: npcTab found, enabling DnD");
       setupNpcDragDrop(this, npcTab);

@@ -21,7 +21,7 @@ export function registerUiHooks(PartySummaryApp) {
     if (partySummary) {
       pvDebug("renderPartySummaryApp: delegating click handlers");
       try {
-        const npcTab = partySummary.querySelector('[data-tab="npcs"]');
+        const npcTab = partySummary.querySelector(".npc-drop-zone");
         if (npcTab) {
           pvDebug("render hook: enabling DnD on npcTab");
           setupNpcDragDrop(app, npcTab);
