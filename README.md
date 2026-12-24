@@ -9,13 +9,17 @@ A clean, intuitive party overview module for D&D 5e in Foundry VTT that keeps yo
 
 Party View adds a **Party Summary panel** to the Actors directory, giving you quick access to all active party members. Perfect for GMs who want instant access to character stats during combat or roleplay without opening individual character sheets.
 
-### Player Characters Tab
+![The Party Summary shows four characters, a hit point change appears at once, and a dragon is dragged into the NPCs tab](docs/demo.gif)
 
-![Player Characters view showing party stats](docs/screenshots/player-characters.png)
+## Installation
 
-### NPCs Tab
+In Foundry, open **Add-on Modules**, choose **Install Module** and search for **Party View**, or paste this manifest URL:
 
-![NPCs tab with drag-and-drop management](docs/screenshots/npcs-tab.png)
+```
+https://raw.githubusercontent.com/GalloFrancesco04/partyview/main/module.json
+```
+
+Requires Foundry VTT 13 or 14 and the D&D 5e system.
 
 ## Features
 
@@ -78,7 +82,7 @@ Licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Support
 
-Found a bug? Report it on [GitHub Issues](https://github.com/GalloFrancesco04/partyview/issues) and i'll be happy to take a look at it.
+Found a bug? Report it on [GitHub Issues](https://github.com/GalloFrancesco04/partyview/issues) and I'll be happy to take a look at it.
 
 ---
 
